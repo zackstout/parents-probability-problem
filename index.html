@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Age Double Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <h1>Family Age Double Simulation</h1>
+  <p class="subtitle">
+    Simulates families (two parents, two children). Counts how often there exists
+    any point in time where each parent's year age is exactly double one child's year age,
+    with both children covered by separate parents.
+    Year age = floor(days / 365).
+  </p>
+
+  <div class="card">
+    <div class="controls">
+      <label for="sampleSize">Sample size:</label>
+      <input type="number" id="sampleSize" value="100000" min="1000" max="10000000" step="1000">
+      <button id="runBtn" onclick="startSimulation()">Run</button>
+    </div>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <div class="card hidden" id="histCard">
+    <div class="histogram-title">Distribution of match duration (days) across all families</div>
+    <div id="histBars"></div>
+  </div>
+
+</div>
+<script src="core.js"></script>
+<script src="simulation.js"></script>
+</body>
+</html>
